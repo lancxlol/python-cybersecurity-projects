@@ -1,89 +1,60 @@
-# Exploring Cybersecurity with Python
+# Python Projects: Cybersecurity and Programming
 
-Hi! I'm Advait, and this repository is a collection of Python projects I've been working on while exploring cybersecurity and learning more about how different security concepts work.
+This repository contains revised versions of my Python learning projects. I built them to practise programming while exploring file hashing, file integrity, process information, email text analysis, password concepts, network services, image processing, QR codes and algorithms.
 
-I've always been interested in understanding how technology works behind the scenes, especially when it comes to digital security. Rather than just learning the theory, I wanted to experiment with Python and build small tools that demonstrate some of these concepts.
+These are learning projects, not production security products. Their results need context and independent verification.
 
-These projects are a mix of experiments, prototypes and practical coding exercises. They aren't intended to be professional security tools, but they've helped me understand the basics and improve my programming skills.
+## Cybersecurity projects
 
-## 🔐 My Projects
+**Malware Hash Checker** calculates a file's SHA-256 digest in chunks and compares it with a local list of reference hashes. The included list is empty because a made-up or unverified hash list would be misleading. A non-match does not mean a file is safe.
 
-### 1. Malware Hash Checker
+**File Integrity Monitor** saves a baseline SHA-256 hash in a JSON file and compares later runs against it. It can show that a file changed, but cannot tell why it changed or whether ransomware was involved.
 
-This project explores how file hashing can be used to identify potentially malicious files.
+**Phishing Email Checker** is a small Tkinter interface that looks for selected words in pasted email text. It is a keyword demonstration only; it cannot reliably classify an email as safe or malicious.
 
-The program uses the SHA-256 hashing algorithm to generate a unique hash based on a file's contents. It then compares that hash against a list of known example hashes.
+**Process Name Review** uses `psutil` to read process IDs and names and flags names containing a few selected terms. A name match is not proof of malware, and no match does not prove a computer is clean.
 
-The main concept behind this is that even a small change to a file can produce a different hash. This makes hashing useful when checking whether a file matches a known reference.
+**IoT Port Review** uses Nmap to inspect a small set of common TCP ports on a network supplied by the user. Only run it on a network you own or have explicit permission to assess. An open port is not automatically a vulnerability.
 
-While building this, I explored file handling, Python's `hashlib` library and how hashing can be used in basic malware detection.
+**Password Strength Demo** gives basic feedback about a made-up test password and optionally compares its SHA-256 hash against a tiny built-in sample list. Do not enter a real or reused password. SHA-256 alone is not appropriate for password storage; real systems should use a dedicated password-hashing algorithm such as Argon2id, scrypt or bcrypt.
 
-### 2. File Integrity Monitor
+**Login Lockout Demo** demonstrates an in-memory failed-attempt counter. It uses example credentials and is not a real authentication system.
 
-This project looks at how changes to files can be detected using cryptographic hashes.
+## Other programming projects
 
-It calculates file hashes and uses them as a reference to identify whether files have been modified. If the contents of a file change, its hash will also change, allowing the program to flag the modification.
+**Image Pixel Shuffle** rearranges image pixels using a repeatable seed so the operation can be reversed. This is obfuscation, not encryption.
 
-I built this to understand the basics of file integrity monitoring and how similar ideas can be used to identify unexpected changes in a system.
+**QR Code Generator** creates a QR image from text or a URL.
 
-### 3. Phishing Email Checker
+**Maze Pathfinding** uses breadth-first search (BFS) to find a shortest route through a fixed maze.
 
-For this project, I created a simple Python application that checks email content for words and phrases commonly associated with suspicious messages.
+**Merge Sort** implements the divide-and-conquer sorting algorithm.
 
-It uses keyword matching to identify potentially concerning language and provides an indication of whether an email might need further inspection.
+**Light Reflection Simulation** traces a ray through a grid containing diagonal mirrors and displays the path in Tkinter.
 
-This gave me an opportunity to experiment with text processing, conditional statements and building a basic interface using Tkinter.
+**Game Folder Builder** copies matching game folders, writes a JSON summary and optionally runs the Go compiler when Go source files are present.
 
-It is worth noting that keyword matching alone cannot reliably determine whether an email is a phishing attempt.
+## Setup
 
-### 4. Suspicious Process Checker
+Use Python 3.10 or newer. From this folder, install the optional packages:
 
-This project explores basic process monitoring using Python.
+```bash
+python -m pip install -r requirements.txt
+```
 
-It uses the `psutil` library to retrieve information about running processes and checks process names against a list of keywords that I have defined.
+For the IoT port review, install the Nmap application separately and make sure the `nmap` command is available on your PATH.
 
-The aim was to understand how Python can interact with information about running applications and how process monitoring can contribute to system security.
+Run an individual project, for example:
 
-A process name by itself cannot establish whether something is malicious, so this is only a basic demonstration.
+```bash
+python malware_hash_checker.py
+python file_integrity_monitor.py ./example.txt
+python phishing_email_checker.py
+python maze_pathfinding.py
+```
 
-### 5. IoT Network Exposure Review
+Tkinter is included with many Python installations. On some Linux distributions it needs to be installed separately.
 
-This project explores network security, particularly the idea of identifying open ports on devices.
+## Notes
 
-Using Python and Nmap, the program checks network port information and assigns basic risk labels to the results.
-
-I wanted to understand how exposed network services can create potential security concerns, especially in environments where multiple connected devices are involved.
-
-This project also introduced me to network scanning concepts and how automated tools can help organise technical information.
-
-Network scanning should only be performed on devices and networks where permission has been given.
-
-### 6. Password Strength and Hashing Experiment
-
-This project explores password strength and the basics of password hashing.
-
-It includes a password strength checker that looks at characteristics such as length and character variety. I also experimented with a basic offline wordlist comparison to understand how password guesses can be compared against stored hashes.
-
-This helped me learn more about hashing, password security and why weak passwords can be a security risk.
-
-One important thing I learned is that SHA-256 on its own is not suitable for securely storing passwords. Modern password storage should use dedicated algorithms such as Argon2, bcrypt or scrypt.
-
-## What I've Learned
-
-Working on these projects has helped me become more comfortable with Python and understand how programming can be applied to cybersecurity.
-
-I've explored libraries such as `hashlib` and `psutil`, experimented with Tkinter interfaces, worked with file operations and learned some of the fundamentals of network security.
-
-I've also started to understand that building a security tool isn't just about making the code work. It's important to consider limitations, false positives, reliability and responsible use.
-
-## What's Next?
-
-I'm planning to keep improving these projects, explore more cybersecurity concepts and build more advanced applications as I develop my programming skills.
-
-This repository will continue to grow as I learn and experiment with new ideas.
-
----
-
-**Thanks for checking out my projects!**
-
-*Learning by building, experimenting and improving.*
+I am continuing to learn and improve these projects. I welcome constructive feedback, especially on code clarity, testing and documentation.
